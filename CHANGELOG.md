@@ -4,4 +4,4 @@ Initial implementation for 26.2. Adds destination-confirmed Nether transfers, bo
 
 ## 1.0.1
 
-Default entity filter now covers all Bukkit Mob types. Use a whitelist to restrict protection.
+The default whitelist includes zombified piglins, wither skeletons and creepers.

@@ -4,7 +4,7 @@ Temporary distance-despawn protection for mobs crossing Nether portals. A far-aw
 
 ## Verified scope
 
-Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26.2.build.135-stable. Real portal smoke tests passed on Paper 26.2 build 135 and Leaf 26.2 build 137 without players. The distant-player case and high-throughput farm performance still require staging validation. Other versions, Folia and hot plugin reloaders are unsupported.
+Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26.2.build.135-stable. Real portal smoke tests passed on Paper 26.2 build 135 and Leaf 26.2 build 137 without players. On Leaf 26.2 build 137, wither skeletons and creepers crossed from the Nether and survived with protection enabled and a survival player 500 blocks away. Both despawned on arrival in the control run. High-throughput farm performance still requires staging validation. Other versions, Folia and hot plugin reloaders are unsupported.
 
 ## Install and build
 
