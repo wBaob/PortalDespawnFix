@@ -4,8 +4,8 @@ protection:
   duration-ticks: 600 # 1..72000, 20 ticks/s at full TPS
   refresh-on-reentry: true
 entities:
-  mode: blacklist # whitelist or blacklist, Mob types only
-  whitelist: []
+  mode: whitelist # whitelist or blacklist, Mob types only
+  whitelist: [ZOMBIFIED_PIGLIN, WITHER_SKELETON, CREEPER]
   blacklist: []
 portals:
   nether-portal: true # only cross-world Nether portals are supported

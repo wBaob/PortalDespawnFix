@@ -1,6 +1,6 @@
 # PortalDespawnFix 1.0.1
 
-Temporary distance-despawn protection for mobs crossing Nether portals. A far-away survival player in the receiving dimension can otherwise cause immediate removal on a two-dimensional farm. By default it covers all Bukkit Mob entity types in either direction for 600 game ticks (30 seconds at 20 TPS). No receiving player is required to grant protection.
+Temporary distance-despawn protection for mobs crossing Nether portals. A far-away survival player in the receiving dimension can otherwise cause immediate removal on a two-dimensional farm. By default, it protects zombified piglins, wither skeletons and creepers in either direction for 600 game ticks (30 seconds at 20 TPS). No receiving player is required to grant protection.
 
 ## Verified scope
 
@@ -17,7 +17,7 @@ Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26
 
 See [config.yml](src/main/resources/config.yml). All listed fields are required. Use YAML booleans, integers and lists of strings. Duration 1–72000. Refresh restarts the countdown on each qualifying reentry. With refresh off the original deadline stands. Only cross-world Nether portals are supported. End portals and gateways never grant protection.
 
-Entity modes whitelist and blacklist use Bukkit Mob enum names. The default blacklist is empty, so every Bukkit Mob type is eligible. This broad default can affect mob-cap behavior for more species. Use a whitelist when you want to limit the effect. World names are exact and case-sensitive, can refer to unloaded worlds and must match at both endpoints. Mode all ignores both lists. Other modes use only the named list. Unknown YAML keys are ignored. Invalid known values reject reload atomically. Invalid startup configuration disables new grants until corrected.
+Entity modes whitelist and blacklist use Bukkit Mob enum names. An empty blacklist allows every Bukkit Mob type and can affect mob-cap behavior for more species. World names are exact and case-sensitive, can refer to unloaded worlds and must match at both endpoints. Mode all ignores both lists. Other modes use only the named list. Unknown YAML keys are ignored. Invalid known values reject reload atomically. Invalid startup configuration disables new grants until corrected.
 
 The maximum is 1–200000 loaded protections, with a separate same-size pending limit. Set warning threshold between 1 and maximum. Warnings share a 30 s throttle. Capacity rejects excess grants without killing anything. A returning unloaded marker that cannot fit is released. Lowering the limit does not evict existing loaded entries. Reload retains deadlines, clears incomplete intents and resets runtime switches from disk.
 
