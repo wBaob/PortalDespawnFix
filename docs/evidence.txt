@@ -1,0 +1,96 @@
+=== ../../work/first.log ===
+[23:59:16] [Server thread/INFO]: This server is running Leaf version 26.2-137-ver/26.2@d89aa98 (2026-11-25T17:25:34Z) (Implementing API version 26.2.build.137-alpha)
+[23:59:17] [Server thread/INFO]: [PortalDespawnFix] Loading server plugin PortalDespawnFix v1.0.0
+[23:59:17] [Server thread/INFO]: [LocalProbe] Loading server plugin LocalProbe v1
+[23:59:17] [Server thread/INFO]: [PortalDespawnFix] Enabling PortalDespawnFix v1.0.0
+[23:59:19] [Server thread/INFO]: [LocalProbe] Enabling LocalProbe v1
+[23:59:21] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0
+[23:59:21] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=0/20000 deadlines=0 pending=0
+[23:59:22] [Server thread/INFO]: [LocalProbe] START world 93833080-5d8b-47cf-800a-6c776a282287
+[23:59:22] [Server thread/INFO]: [LocalProbe] START world_nether 326fcb38-6963-4ff5-abaf-25bda3b18c10
+[23:59:22] [Server thread/INFO]: [PortalDespawnFix] 93833080-5d8b-47cf-800a-6c776a282287 until 615
+[23:59:22] [Server thread/INFO]: [PortalDespawnFix] 326fcb38-6963-4ff5-abaf-25bda3b18c10 until 615
+[23:59:23] [Server thread/INFO]: [LocalProbe] AT 30 93833080-5d8b-47cf-800a-6c776a282287 world_nether
+[23:59:23] [Server thread/INFO]: ZOMBIFIED_PIGLIN 93833080-5d8b-47cf-800a-6c776a282287 protected=true ticks=572 removeWhenFarAway=false
+[23:59:23] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:23] [Server thread/INFO]: [LocalProbe] AT 30 326fcb38-6963-4ff5-abaf-25bda3b18c10 world
+[23:59:23] [Server thread/INFO]: ZOMBIFIED_PIGLIN 326fcb38-6963-4ff5-abaf-25bda3b18c10 protected=true ticks=572 removeWhenFarAway=false
+[23:59:23] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:25] [Server thread/INFO]: Reloaded. enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0
+[23:59:28] [Server thread/INFO]: [LocalProbe] AT 120 93833080-5d8b-47cf-800a-6c776a282287 world_nether
+[23:59:28] [Server thread/INFO]: ZOMBIFIED_PIGLIN 93833080-5d8b-47cf-800a-6c776a282287 protected=true ticks=482 removeWhenFarAway=false
+[23:59:28] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:28] [Server thread/INFO]: [LocalProbe] AT 120 326fcb38-6963-4ff5-abaf-25bda3b18c10 world
+[23:59:28] [Server thread/INFO]: ZOMBIFIED_PIGLIN 326fcb38-6963-4ff5-abaf-25bda3b18c10 protected=true ticks=482 removeWhenFarAway=false
+[23:59:28] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:55] [Server thread/INFO]: [LocalProbe] AT 660 93833080-5d8b-47cf-800a-6c776a282287 world_nether
+[23:59:55] [Server thread/INFO]: ZOMBIFIED_PIGLIN 93833080-5d8b-47cf-800a-6c776a282287 protected=false ticks=0 removeWhenFarAway=true
+[23:59:55] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0 portalEvents=2 grants=2 renewals=0 expired=2 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:55] [Server thread/INFO]: [LocalProbe] AT 660 326fcb38-6963-4ff5-abaf-25bda3b18c10 world
+[23:59:55] [Server thread/INFO]: ZOMBIFIED_PIGLIN 326fcb38-6963-4ff5-abaf-25bda3b18c10 protected=false ticks=0 removeWhenFarAway=true
+[23:59:55] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0 portalEvents=2 grants=2 renewals=0 expired=2 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[23:59:57] [Server thread/INFO]: [LocalProbe] Disabling LocalProbe v1
+[23:59:57] [Server thread/INFO]: [PortalDespawnFix] Disabling PortalDespawnFix v1.0.0
+=== ../../work/paper/logs/latest.log ===
+[00:00:30] [Server thread/INFO]: This server is running Paper version 26.2-135-ver/26.2@e4d6dfd (2026-10-25T11:18:00Z) (Implementing API version 26.2.build.135-stable)
+[00:00:31] [Server thread/INFO]: [PortalDespawnFix] Loading server plugin PortalDespawnFix v1.0.0
+[00:00:31] [Server thread/INFO]: [LocalProbe] Loading server plugin LocalProbe v1
+[00:00:31] [Server thread/INFO]: [PortalDespawnFix] Enabling PortalDespawnFix v1.0.0
+[00:00:33] [Server thread/INFO]: [LocalProbe] Enabling LocalProbe v1
+[00:00:34] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0
+[00:00:34] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=0/20000 deadlines=0 pending=0
+[00:00:36] [Server thread/INFO]: [LocalProbe] START world 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42
+[00:00:36] [Server thread/INFO]: [LocalProbe] START world_nether ce7ac913-feb8-4417-a051-e7b8fb7195ed
+[00:00:36] [Server thread/INFO]: [PortalDespawnFix] 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 until 615
+[00:00:36] [Server thread/INFO]: [PortalDespawnFix] ce7ac913-feb8-4417-a051-e7b8fb7195ed until 615
+[00:00:37] [Server thread/INFO]: [LocalProbe] AT 30 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 world_nether
+[00:00:37] [Server thread/INFO]: ZOMBIFIED_PIGLIN 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 protected=true ticks=572 removeWhenFarAway=false
+[00:00:37] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:00:37] [Server thread/INFO]: [LocalProbe] AT 30 ce7ac913-feb8-4417-a051-e7b8fb7195ed world
+[00:00:37] [Server thread/INFO]: ZOMBIFIED_PIGLIN ce7ac913-feb8-4417-a051-e7b8fb7195ed protected=true ticks=572 removeWhenFarAway=false
+[00:00:37] [Server thread/INFO]: enabled=true debug=true duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:00:38] [Server thread/INFO]: Reloaded. enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0
+[00:00:41] [Server thread/INFO]: [LocalProbe] AT 120 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 world_nether
+[00:00:41] [Server thread/INFO]: ZOMBIFIED_PIGLIN 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 protected=true ticks=482 removeWhenFarAway=false
+[00:00:41] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:00:41] [Server thread/INFO]: [LocalProbe] AT 120 ce7ac913-feb8-4417-a051-e7b8fb7195ed world
+[00:00:41] [Server thread/INFO]: ZOMBIFIED_PIGLIN ce7ac913-feb8-4417-a051-e7b8fb7195ed protected=true ticks=482 removeWhenFarAway=false
+[00:00:41] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=2/20000 deadlines=2 pending=0 portalEvents=2 grants=2 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:01:08] [Server thread/INFO]: [LocalProbe] AT 660 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 world_nether
+[00:01:08] [Server thread/INFO]: ZOMBIFIED_PIGLIN 6a34dac2-bd10-4a9f-94c6-d3e3ac0aef42 protected=false ticks=0 removeWhenFarAway=true
+[00:01:08] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0 portalEvents=2 grants=2 renewals=0 expired=2 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:01:08] [Server thread/INFO]: [LocalProbe] AT 660 ce7ac913-feb8-4417-a051-e7b8fb7195ed world
+[00:01:08] [Server thread/INFO]: ZOMBIFIED_PIGLIN ce7ac913-feb8-4417-a051-e7b8fb7195ed protected=false ticks=0 removeWhenFarAway=true
+[00:01:08] [Server thread/INFO]: enabled=true debug=false duration=600 loaded=0/20000 deadlines=0 pending=0 portalEvents=2 grants=2 renewals=0 expired=2 skipped=0 limits=0 errors=0 peak=2 expiredLastTick=0
+[00:01:11] [Server thread/INFO]: [LocalProbe] Disabling LocalProbe v1
+[00:01:11] [Server thread/INFO]: [PortalDespawnFix] Disabling PortalDespawnFix v1.0.0
+=== ../../work/leaf/logs/latest.log ===
+[00:01:09] [Server thread/INFO]: This server is running Leaf version 26.2-137-ver/26.2@d89aa98 (2026-11-25T17:25:34Z) (Implementing API version 26.2.build.137-alpha)
+[00:01:10] [Server thread/INFO]: [PortalDespawnFix] Loading server plugin PortalDespawnFix v1.0.0
+[00:01:10] [Server thread/INFO]: [LocalProbe] Loading server plugin LocalProbe v1
+[00:01:10] [Server thread/INFO]: [PortalDespawnFix] Enabling PortalDespawnFix v1.0.0
+[00:01:11] [Server thread/INFO]: [LocalProbe] Enabling LocalProbe v1
+[00:01:12] [Server thread/INFO]: enabled=true debug=false duration=35 loaded=0/20000 deadlines=0 pending=0 portalEvents=0 grants=0 renewals=0 expired=0 skipped=0 limits=0 errors=0 peak=0 expiredLastTick=0
+[00:01:13] [Server thread/INFO]: [LocalProbe] blocked world_nether
+[00:01:13] [Server thread/INFO]: ZOMBIFIED_PIGLIN b5001808-6e81-4b2b-8cd2-5482d93e542b protected=false ticks=0 removeWhenFarAway=true
+[00:01:13] [Server thread/INFO]: [LocalProbe] permanent world
+[00:01:13] [Server thread/INFO]: ZOMBIFIED_PIGLIN 20dd7642-c21e-4e41-b772-35d6928b039f protected=false ticks=0 removeWhenFarAway=false
+[00:01:13] [Server thread/INFO]: [LocalProbe] rename world
+[00:01:13] [Server thread/INFO]: ZOMBIFIED_PIGLIN d0f4e63a-04c4-47b0-9438-a174031e3217 protected=true ticks=25 removeWhenFarAway=false
+[00:01:13] [Server thread/INFO]: [LocalProbe] damage world
+[00:01:13] [Server thread/INFO]: ZOMBIFIED_PIGLIN 92d7f4b7-ece3-485b-ab96-de79c74097ca protected=true ticks=25 removeWhenFarAway=false
+[00:01:13] [Server thread/INFO]: [LocalProbe] return world
+[00:01:13] [Server thread/INFO]: ZOMBIFIED_PIGLIN 51dca9d4-1384-4201-bc1d-8cc260912353 protected=true ticks=25 removeWhenFarAway=false
+[00:01:14] [Server thread/INFO]: enabled=true debug=false duration=35 loaded=2/20000 deadlines=2 pending=0 portalEvents=5 grants=3 renewals=1 expired=0 skipped=1 limits=0 errors=0 peak=3 expiredLastTick=0
+[00:01:15] [Server thread/INFO]: [LocalProbe] blocked final missing
+[00:01:15] [Server thread/INFO]: [LocalProbe] permanent final world
+[00:01:15] [Server thread/INFO]: ZOMBIFIED_PIGLIN 20dd7642-c21e-4e41-b772-35d6928b039f protected=false ticks=0 removeWhenFarAway=false
+[00:01:15] [Server thread/INFO]: [LocalProbe] rename final world
+[00:01:15] [Server thread/INFO]: ZOMBIFIED_PIGLIN d0f4e63a-04c4-47b0-9438-a174031e3217 protected=false ticks=0 removeWhenFarAway=false
+[00:01:15] [Server thread/INFO]: [LocalProbe] damage final missing
+[00:01:15] [Server thread/INFO]: [LocalProbe] return final world_nether
+[00:01:15] [Server thread/INFO]: ZOMBIFIED_PIGLIN 51dca9d4-1384-4201-bc1d-8cc260912353 protected=false ticks=0 removeWhenFarAway=true
+[00:01:16] [Server thread/INFO]: enabled=true debug=false duration=35 loaded=0/20000 deadlines=0 pending=0 portalEvents=5 grants=3 renewals=1 expired=2 skipped=1 limits=0 errors=0 peak=3 expiredLastTick=0
+[00:01:16] [Server thread/INFO]: enabled=false debug=false duration=35 loaded=0/20000 deadlines=0 pending=0
+[00:01:23] [Server thread/INFO]: [LocalProbe] Disabling LocalProbe v1
+[00:01:23] [Server thread/INFO]: [PortalDespawnFix] Disabling PortalDespawnFix v1.0.0

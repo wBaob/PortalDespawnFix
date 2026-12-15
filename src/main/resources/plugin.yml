@@ -1,0 +1,31 @@
+name: PortalDespawnFix
+main: dev.pdfix.PortalDespawnFix
+version: '1.0.1'
+api-version: '26.2'
+load: STARTUP
+commands:
+  portaldespawnfix:
+    aliases: [pdfix]
+    description: Manage portal despawn protection
+permissions:
+  portaldespawnfix.admin:
+    default: op
+    children:
+      portaldespawnfix.status: true
+      portaldespawnfix.stats: true
+      portaldespawnfix.debug: true
+      portaldespawnfix.reload: true
+      portaldespawnfix.cleanup: true
+      portaldespawnfix.inspect: true
+  portaldespawnfix.status:
+    default: op
+  portaldespawnfix.stats:
+    default: op
+  portaldespawnfix.debug:
+    default: op
+  portaldespawnfix.reload:
+    default: op
+  portaldespawnfix.cleanup:
+    default: op
+  portaldespawnfix.inspect:
+    default: op

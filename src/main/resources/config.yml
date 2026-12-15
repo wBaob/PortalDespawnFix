@@ -1,0 +1,22 @@
+# Runtime commands do not rewrite this file.
+enabled: true
+protection:
+  duration-ticks: 600 # 1..72000, 20 ticks/s at full TPS
+  refresh-on-reentry: true
+entities:
+  mode: blacklist # whitelist or blacklist, Mob types only
+  whitelist: []
+  blacklist: []
+portals:
+  nether-portal: true # only cross-world Nether portals are supported
+worlds:
+  mode: all # all, whitelist or blacklist, applies to BOTH endpoints
+  whitelist: []
+  blacklist: []
+performance:
+  max-protected-entities: 20000 # loaded, 1..200000
+  warning-threshold: 10000 # 1..max
+logging:
+  debug: false
+  log-warnings: true
+# Local counters are always collected. No telemetry.
