@@ -8,6 +8,8 @@ Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26
 
 ## Install and build
 
+[Download the latest release](https://github.com/wBaob/PortalDespawnFix/releases/latest). Open **Assets** and choose the plugin JAR. Each release also includes the full Gradle source archive.
+
 1. Stop the server and back up worlds. Remove conflicting portal persistence plugins using their cleanup instructions.
 2. Place PortalDespawnFix-1.0.1.jar in plugins and start with Java 25. No client mod, runtime download or library plugin is needed.
 3. Check /pdfix status. Edit plugins/PortalDespawnFix/config.yml and use /pdfix reload. Test both directions before opening a farm.
