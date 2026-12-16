@@ -8,6 +8,7 @@ entities:
   whitelist: [ZOMBIFIED_PIGLIN, WITHER_SKELETON, CREEPER]
   blacklist: []
 portals:
+  skip-mob-cooldown: false # Clear cooldown once an eligible mob leaves the arrival portal
   nether-portal: true # only cross-world Nether portals are supported
 worlds:
   mode: all # all, whitelist or blacklist, applies to BOTH endpoints

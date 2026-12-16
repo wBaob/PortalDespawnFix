@@ -18,6 +18,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         "stats","debug","inspect","cleanup");
     private final Index index = new Index();
     private final Map<UUID,UUID> pending = new HashMap<>();
+    private final Set<UUID> waitingForPortalExit = new HashSet<>();
     private NamespacedKey key;
     private Settings settings;
     private boolean enabled, debug;
@@ -30,7 +31,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         try { reloadSettings(); }
         catch (Exception ex) {
             getLogger().severe("New grants disabled: "+ex.getMessage());
-            settings = new Settings(false,600,false,false,null,null,200000,200000,false,true);
+            settings = new Settings(false,600,false,false,false,null,null,200000,200000,false,true);
         }
         getServer().getPluginManager().registerEvents(this,this);
     }
@@ -41,6 +42,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         enabled = next.enabled();
         debug = next.debug();
         pending.clear();
+        waitingForPortalExit.clear();
     }
 
     private long now() { return Bukkit.getWorlds().getFirst().getGameTime(); }
@@ -88,6 +90,9 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         boolean grant = event.getWorld().getUID().equals(target);
         if (target!=null && !grant) stats.skipped++;
         if (!grant && !mob.getPersistentDataContainer().has(key)) return;
+        if (grant && settings.skipCooldown() && waitingForPortalExit.size() < settings.limit()) {
+            waitingForPortalExit.add(mob.getUniqueId());
+        }
         try { arrive(mob,grant); }
         catch (RuntimeException error) {
             stats.errors++;
@@ -144,7 +149,10 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
 
     @EventHandler
     public void removed(EntityRemoveFromWorldEvent event) {
-        if (event.getEntity() instanceof Mob mob) index.remove(mob.getUniqueId());
+        if (event.getEntity() instanceof Mob mob) {
+            index.remove(mob.getUniqueId());
+            waitingForPortalExit.remove(mob.getUniqueId());
+        }
     }
 
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
@@ -169,16 +177,34 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         return count;
     }
 
+    private boolean finishPortalExit(UUID id) {
+        if (!(Bukkit.getEntity(id) instanceof Mob mob) || mob.isDead()) return true;
+        var box = mob.getBoundingBox();
+        World world = mob.getWorld();
+        for (int x = (int)Math.floor(box.getMinX()); x < box.getMaxX(); x++) {
+            for (int z = (int)Math.floor(box.getMinZ()); z < box.getMaxZ(); z++) {
+                if (!world.isChunkLoaded(x >> 4, z >> 4)) return true;
+                for (int y = (int)Math.floor(box.getMinY()); y < box.getMaxY(); y++) {
+                    if (world.getBlockAt(x, y, z).getType() == Material.NETHER_PORTAL) return false;
+                }
+            }
+        }
+        mob.setPortalCooldown(0);
+        return true;
+    }
+
     @EventHandler
     public void tick(ServerTickEndEvent event) {
         stats.skipped += pending.size();
         if (!pending.isEmpty()) pending.clear();
+        waitingForPortalExit.removeIf(this::finishPortalExit);
         stats.last = index.size()==0 ? 0 : drain(now());
         stats.expired += stats.last;
     }
 
     @Override public void onDisable() {
         pending.clear();
+        waitingForPortalExit.clear();
         drain(Long.MAX_VALUE);
     }
 
@@ -204,6 +230,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
                 case "enable","disable" -> {
                     enabled = sub.equals("enable");
                     pending.clear();
+                    waitingForPortalExit.clear();
                     s.sendMessage(status());
                 }
                 case "status" -> s.sendMessage(status());

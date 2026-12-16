@@ -5,7 +5,7 @@ import java.util.*;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 
-record Settings(boolean enabled, int duration, boolean refresh, boolean portals,
+record Settings(boolean enabled, int duration, boolean refresh, boolean portals, boolean skipCooldown,
                 Filter<EntityType> types, Filter<String> worlds, int limit, int warn,
                 boolean debug, boolean warnings) {
     record Filter<T>(String mode, Set<T> white, Set<T> black) {
@@ -24,6 +24,7 @@ record Settings(boolean enabled, int duration, boolean refresh, boolean portals,
         int limit = p.number("performance.max-protected-entities", 200000);
         return new Settings(p.flag("enabled"), p.number("protection.duration-ticks",72000),
             p.flag("protection.refresh-on-reentry"), p.flag("portals.nether-portal"),
+            y.contains("portals.skip-mob-cooldown") && p.flag("portals.skip-mob-cooldown"),
             new Filter<>(p.mode("entities"), p.types("whitelist"), p.types("blacklist")),
             new Filter<>(p.mode("worlds"), p.list("worlds.whitelist"), p.list("worlds.blacklist")),
             limit, p.number("performance.warning-threshold",limit),

@@ -1,4 +1,4 @@
-# PortalDespawnFix 1.0.1
+# PortalDespawnFix 1.0.2
 
 Temporary distance-despawn protection for mobs crossing Nether portals. A far-away survival player in the receiving dimension can otherwise cause immediate removal on a two-dimensional farm. By default, it protects zombified piglins, wither skeletons and creepers in either direction for 600 game ticks (30 seconds at 20 TPS). No receiving player is required to grant protection.
 
@@ -8,10 +8,8 @@ Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26
 
 ## Install and build
 
-[Download PortalDespawnFix 1.0.1 JAR](https://github.com/wBaob/PortalDespawnFix/releases/download/v1.0.1/PortalDespawnFix-1.0.1.jar) or browse the [latest release](https://github.com/wBaob/PortalDespawnFix/releases/latest). Each release also includes the full Gradle source archive.
-
 1. Stop the server and back up worlds. Remove conflicting portal persistence plugins using their cleanup instructions.
-2. Place PortalDespawnFix-1.0.1.jar in plugins and start with Java 25. No client mod, runtime download or library plugin is needed.
+2. Place PortalDespawnFix-1.0.2.jar in plugins and start with Java 25. No client mod, runtime download or library plugin is needed.
 3. Check /pdfix status. Edit plugins/PortalDespawnFix/config.yml and use /pdfix reload. Test both directions before opening a farm.
 4. To build locally run `./gradlew clean build` (Windows `.\gradlew.bat clean build`). Find the artifact in build/libs. Java assertions run via the unit task attached to check. CI uploads the same JAR.
 
@@ -51,3 +49,7 @@ The [reference project](https://modrinth.com/plugin/portaldespawnfix) describes 
 Set enabled to false in the file, reload, stop feeding the farm and run /pdfix cleanup. Keep the plugin installed through the longest prior window (up to 72000 primary-world game ticks). Revisit all relevant portal and storage chunks with the plugin installed so saved markers are reconciled. Repeat cleanup and inspect samples. Stop cleanly, back up and remove the JAR only after verifying coverage. Zero loaded entries cannot prove offline chunks are clean. Removing early can leave persistent mobs indefinitely. Reinstall with the same name and grants disabled, then load affected chunks to recover.
 
 See [tests](docs/TESTING.md), [capacity results](docs/BENCHMARKS.md), [changes](CHANGELOG.md) and [MIT license](LICENSE).
+
+## Optional portal cooldown bypass
+
+Set `portals.skip-mob-cooldown: true` and run `/pdfix reload`. An eligible mob must fully leave the arrival portal for at least one server tick before its cooldown clears. It can then enter any portal, including the arrival portal. Mobs that stay inside a portal keep their cooldown. The setting defaults to false and uses the existing entity and world filters.

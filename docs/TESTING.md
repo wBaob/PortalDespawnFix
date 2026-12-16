@@ -25,3 +25,7 @@ The following additional checks remain open unless covered above.
 3. Unload destination after crossing, reload before and after deadline, unload the world and restart with a saved marker. Verify remaining primary-clock time and no stale bit. Repeat a clean stop, abrupt test-world restart and staged uninstall from README.
 4. Test real name tags, equipment pickups, overlapping persistence plugins, a late teleport cancellation and redirected destinations. Confirm no cancelled grant. Test refresh disabled, filters, non-Nether portals and malformed reload while active.
 5. Set maximum and threshold to two. Admit three mobs, confirm two protected and the third untouched. Disable mid-window, verify expiry, then repeat with cleanup and check no direct kills. Profile following BENCHMARKS.md. Test permissions with non-operators.
+
+## Portal cooldown bypass on Leaf 26.2
+
+With 1.0.2 and the option enabled, all three default mob types arrived with 299 ticks remaining, left the arrival portal, and entered a separate portal two ticks later with zero cooldown. All returned to the Nether. The fixture used same-world repositioning, disabled AI and kept portal chunks loaded. Leaf handled both dimension changes.
