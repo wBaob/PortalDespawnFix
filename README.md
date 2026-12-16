@@ -8,6 +8,8 @@ Built with Microsoft OpenJDK 25.0.5.1, Gradle 9.5.1 and compileOnly Paper API 26
 
 ## Install and build
 
+[Download PortalDespawnFix 1.0.2 JAR](https://github.com/wBaob/PortalDespawnFix/releases/download/v1.0.2/PortalDespawnFix-1.0.2.jar)
+
 1. Stop the server and back up worlds. Remove conflicting portal persistence plugins using their cleanup instructions.
 2. Place PortalDespawnFix-1.0.2.jar in plugins and start with Java 25. No client mod, runtime download or library plugin is needed.
 3. Check /pdfix status. Edit plugins/PortalDespawnFix/config.yml and use /pdfix reload. Test both directions before opening a farm.
@@ -53,3 +55,4 @@ See [tests](docs/TESTING.md), [capacity results](docs/BENCHMARKS.md), [changes](
 ## Optional portal cooldown bypass
 
 Set `portals.skip-mob-cooldown: true` and run `/pdfix reload`. An eligible mob must fully leave the arrival portal for at least one server tick before its cooldown clears. It can then enter any portal, including the arrival portal. Mobs that stay inside a portal keep their cooldown. The setting defaults to false and uses the existing entity and world filters.
+
