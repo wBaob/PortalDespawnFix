@@ -6,7 +6,6 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 
 record Settings(boolean enabled, int duration, boolean refresh, boolean portals, boolean skipCooldown,
-                boolean skipMinecartCooldown,
                 Filter<EntityType> types, Filter<String> worlds, int limit, int warn,
                 boolean debug, boolean warnings) {
     record Filter<T>(String mode, Set<T> white, Set<T> black) {
@@ -26,7 +25,6 @@ record Settings(boolean enabled, int duration, boolean refresh, boolean portals,
         return new Settings(p.flag("enabled"), p.number("protection.duration-ticks",72000),
             p.flag("protection.refresh-on-reentry"), p.flag("portals.nether-portal"),
             y.contains("portals.skip-mob-cooldown") && p.flag("portals.skip-mob-cooldown"),
-            y.contains("portals.skip-minecart-cooldown") && p.flag("portals.skip-minecart-cooldown"),
             new Filter<>(p.mode("entities"), p.types("whitelist"), p.types("blacklist")),
             new Filter<>(p.mode("worlds"), p.list("worlds.whitelist"), p.list("worlds.blacklist")),
             limit, p.number("performance.warning-threshold",limit),
@@ -60,11 +58,8 @@ record Settings(boolean enabled, int duration, boolean refresh, boolean portals,
             var result = EnumSet.noneOf(EntityType.class);
             for (String name : list("entities."+key)) {
                 EntityType type = EntityType.valueOf(name.toUpperCase(Locale.ROOT));
-                Class<? extends Entity> entityClass = type.getEntityClass();
-                if (entityClass == null || (!Mob.class.isAssignableFrom(entityClass)
-                        && !Minecart.class.isAssignableFrom(entityClass))) {
-                    throw new IllegalArgumentException("Expected a mob or minecart type: " + name);
-                }
+                if (type.getEntityClass()==null || !Mob.class.isAssignableFrom(type.getEntityClass()))
+                    throw new IllegalArgumentException("Not a mob: "+name);
                 result.add(type);
             }
             return Set.copyOf(result);
