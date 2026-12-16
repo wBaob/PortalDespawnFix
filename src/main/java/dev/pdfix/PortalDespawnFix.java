@@ -31,7 +31,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
         try { reloadSettings(); }
         catch (Exception ex) {
             getLogger().severe("New grants disabled: "+ex.getMessage());
-            settings = new Settings(false,600,false,false,false,null,null,200000,200000,false,true);
+            settings = new Settings(false,600,false,false,false,false,null,null,200000,200000,false,true);
         }
         getServer().getPluginManager().registerEvents(this,this);
     }
@@ -63,14 +63,16 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
 
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void portal(EntityPortalEvent event) {
-        if (!(event.getEntity() instanceof Mob mob) || event.getPortalType()!=PortalType.NETHER) return;
+        Entity entity = event.getEntity();
+        if (event.getPortalType() != PortalType.NETHER) return;
+        if (!(entity instanceof Mob) && !(entity instanceof Minecart && settings.skipMinecartCooldown())) return;
         stats.seen++;
-        UUID id = mob.getUniqueId();
+        UUID id = entity.getUniqueId();
         pending.remove(id);
         Location to = event.getTo();
         if (!enabled || !settings.portals() || to==null || to.getWorld()==null ||
-            mob.getWorld()==to.getWorld() || !settings.types().accepts(mob.getType()) ||
-            !settings.worlds().accepts(mob.getWorld().getName()) ||
+            entity.getWorld()==to.getWorld() || !settings.types().accepts(entity.getType()) ||
+            !settings.worlds().accepts(entity.getWorld().getName()) ||
             !settings.worlds().accepts(to.getWorld().getName())) {
             stats.skipped++;
             return;
@@ -85,14 +87,16 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
 
     @EventHandler(priority=EventPriority.MONITOR)
     public void added(EntityAddToWorldEvent event) {
-        if (!(event.getEntity() instanceof Mob mob)) return;
-        UUID target = pending.remove(mob.getUniqueId());
+        Entity entity = event.getEntity();
+        if (!(entity instanceof Mob) && !(entity instanceof Minecart)) return;
+        UUID target = pending.remove(entity.getUniqueId());
         boolean grant = event.getWorld().getUID().equals(target);
         if (target!=null && !grant) stats.skipped++;
-        if (!grant && !mob.getPersistentDataContainer().has(key)) return;
-        if (grant && settings.skipCooldown() && waitingForPortalExit.size() < settings.limit()) {
-            waitingForPortalExit.add(mob.getUniqueId());
+        boolean skipCooldown = entity instanceof Minecart ? settings.skipMinecartCooldown() : settings.skipCooldown();
+        if (grant && skipCooldown && waitingForPortalExit.size() < settings.limit()) {
+            waitingForPortalExit.add(entity.getUniqueId());
         }
+        if (!(entity instanceof Mob mob) || (!grant && !mob.getPersistentDataContainer().has(key))) return;
         try { arrive(mob,grant); }
         catch (RuntimeException error) {
             stats.errors++;
@@ -151,7 +155,9 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
     public void removed(EntityRemoveFromWorldEvent event) {
         if (event.getEntity() instanceof Mob mob) {
             index.remove(mob.getUniqueId());
-            waitingForPortalExit.remove(mob.getUniqueId());
+        }
+        if (event.getEntity() instanceof Mob || event.getEntity() instanceof Minecart) {
+            waitingForPortalExit.remove(event.getEntity().getUniqueId());
         }
     }
 
@@ -178,9 +184,10 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
     }
 
     private boolean finishPortalExit(UUID id) {
-        if (!(Bukkit.getEntity(id) instanceof Mob mob) || mob.isDead()) return true;
-        var box = mob.getBoundingBox();
-        World world = mob.getWorld();
+        Entity entity = Bukkit.getEntity(id);
+        if (entity == null || entity.isDead() || entity.getPortalCooldown() == 0) return true;
+        var box = entity.getBoundingBox();
+        World world = entity.getWorld();
         for (int x = (int)Math.floor(box.getMinX()); x < box.getMaxX(); x++) {
             for (int z = (int)Math.floor(box.getMinZ()); z < box.getMaxZ(); z++) {
                 if (!world.isChunkLoaded(x >> 4, z >> 4)) return true;
@@ -189,7 +196,7 @@ public final class PortalDespawnFix extends JavaPlugin implements Listener {
                 }
             }
         }
-        mob.setPortalCooldown(0);
+        entity.setPortalCooldown(0);
         return true;
     }
 

@@ -1,6 +1,6 @@
 name: PortalDespawnFix
 main: dev.pdfix.PortalDespawnFix
-version: '1.0.2'
+version: '1.0.3'
 api-version: '26.2'
 load: STARTUP
 commands:

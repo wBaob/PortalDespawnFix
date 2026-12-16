@@ -4,11 +4,12 @@ protection:
   duration-ticks: 600 # 1..72000, 20 ticks/s at full TPS
   refresh-on-reentry: true
 entities:
-  mode: whitelist # whitelist or blacklist, Mob types only
+  mode: whitelist # whitelist or blacklist, mob and minecart types
   whitelist: [ZOMBIFIED_PIGLIN, WITHER_SKELETON, CREEPER]
   blacklist: []
 portals:
   skip-mob-cooldown: false # Clear cooldown once an eligible mob leaves the arrival portal
+  skip-minecart-cooldown: false # Clear cooldown once an eligible minecart leaves the arrival portal
   nether-portal: true # only cross-world Nether portals are supported
 worlds:
   mode: all # all, whitelist or blacklist, applies to BOTH endpoints
